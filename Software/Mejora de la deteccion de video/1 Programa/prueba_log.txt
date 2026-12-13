@@ -1,0 +1,101 @@
+Traceback (most recent call last):
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\util\connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\socket.py", line 974, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='ultralytics.com', port=443): Failed to resolve 'ultralytics.com' ([Errno 11001] getaddrinfo failed)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='ultralytics.com', port=443): Max retries exceeded with url: /images/bus.jpg (Caused by NameResolutionError("HTTPSConnection(host='ultralytics.com', port=443): Failed to resolve 'ultralytics.com' ([Errno 11001] getaddrinfo failed)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\utils\downloads.py", line 370, in safe_download
+    with requests.get(url, stream=True, headers=headers, timeout=(30, 300)) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\requests\api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='ultralytics.com', port=443): Max retries exceeded with url: /images/bus.jpg (Caused by NameResolutionError("HTTPSConnection(host='ultralytics.com', port=443): Failed to resolve 'ultralytics.com' ([Errno 11001] getaddrinfo failed)"))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mapax\Desktop\microbotics\Software\Mejora de la deteccion de video\1 Programa\prueba_sin_camara.py", line 16, in <module>
+    res = modelo("https://ultralytics.com/images/bus.jpg", classes=[0], conf=0.25,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\engine\model.py", line 173, in __call__
+    return self.predict(source, stream, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\engine\model.py", line 569, in predict
+    return current.predict_cli(source, cfg=cfg) if is_cli else current(source=source, stream=stream, cfg=cfg)
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\engine\predictor.py", line 306, in __call__
+    return list(self.stream_inference(source, model, *args, **kwargs))  # merge list of Results into one
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\torch\utils\_contextlib.py", line 71, in inference_mode
+    response = gen.send(None)
+               ^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\engine\predictor.py", line 427, in stream_inference
+    self.setup_source(source if source is not None else self.args.source)
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\engine\predictor.py", line 340, in setup_source
+    self.dataset = load_inference_source(
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\data\build.py", line 517, in load_inference_source
+    source, stream, screenshot, from_img, in_memory, tensor = check_source(source)
+                                                              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\data\build.py", line 465, in check_source
+    source = check_file(source)  # download
+             ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\utils\checks.py", line 843, in check_file
+    downloads.safe_download(url=url, file=file, unzip=False)
+  File "C:\Users\mapax\anaconda3\envs\tarea4\Lib\site-packages\ultralytics\utils\downloads.py", line 445, in safe_download
+    raise ConnectionError(
+ConnectionError:   Download failure for https://ultralytics.com/images/bus.jpg. Environment may be offline.
